@@ -110,9 +110,13 @@ class Game {
         const playerNameTag = document.getElementById('playerNameTag');
         const playerName = localStorage.getItem('playerName') || '';
         playerNameTag.textContent = playerName;
-    }
 
-    // метод drawPlayer() удалён
+        // Обработчик кнопки "В меню"
+        const exitButton = document.getElementById('exitButton');
+        exitButton.addEventListener('click', () => {
+            window.location.href = 'menu.html';
+        });
+    }
 
     drawBriks() {
         for (let c = 0; c < this.BRIK_COLUMN_COUNT; c++) {
@@ -191,9 +195,7 @@ class Game {
                             this.BRIK_ROW_COUNT * this.BRIK_COLUMN_COUNT
                         ) {
                             this.saveRecord();
-
                             alert('Вы победили');
-
                             window.location.href = 'menu.html';
                         }
                     }
@@ -208,36 +210,31 @@ class Game {
         }
 
         const rect = CANVAS_MODE.getBoundingClientRect();
-
         const RELATIVE_X = e.clientX - rect.left;
-
         this.paddle.move(RELATIVE_X);
     }
+
     saveRecord() {
-        const playerName =
-            localStorage.getItem('playerName');
-
-        let players =
-            JSON.parse(
-                localStorage.getItem('players')
-            ) || [];
-
-        const player =
-            players.find(
-                p => p.name === playerName
-            );
+        const playerName = localStorage.getItem('playerName');
+        let players = JSON.parse(localStorage.getItem('players')) || [];
+        const player = players.find(p => p.name === playerName);
 
         if (player) {
-            if (this.score > player.bestScore) {
-                player.bestScore = this.score;
-
-                localStorage.setItem(
-                    'players',
-                    JSON.stringify(players)
-                );
+            // Если новый счёт >= лучшего
+            if (this.score >= player.bestScore) {
+                // Если счёт больше, обновляем счёт
+                if (this.score > player.bestScore) {
+                    player.bestScore = this.score;
+                }
+                // В любом случае обновляем время (если игра начата)
+                if (this.startTime) {
+                    player.bestTime = Math.floor((Date.now() - this.startTime) / 1000);
+                }
+                localStorage.setItem('players', JSON.stringify(players));
             }
         }
     }
+
     draw() {
         CTX.clearRect(
             0,
@@ -252,7 +249,6 @@ class Game {
         this.drawScore();
         this.drawLives();
         this.drawTime();
-        // drawPlayer() удалён
 
         if (!this.isStarted) {
             requestAnimationFrame(this.draw.bind(this));
@@ -298,9 +294,7 @@ class Game {
 
                 if (this.live === 0) {
                     this.saveRecord();
-
                     alert('Игра закончена');
-
                     window.location.href = 'menu.html';
                 } else {
                     this.ball.reset();

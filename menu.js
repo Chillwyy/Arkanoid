@@ -1,7 +1,8 @@
 class Player {
-    constructor(name, bestScore = 0) {
+    constructor(name, bestScore = 0, bestTime = 0) {
         this.name = name;
         this.bestScore = bestScore;
+        this.bestTime = bestTime; // время в секундах
     }
 }
 
@@ -66,8 +67,11 @@ class Leaderboard {
             const li =
                 document.createElement('li');
 
-            li.textContent =
-                `${player.name} — ${player.bestScore}`;
+            let text = `${player.name} — ${player.bestScore}`;
+            if (player.bestTime > 0) {
+                text += ` (время: ${player.bestTime} сек)`;
+            }
+            li.textContent = text;
 
             this.recordsList.appendChild(li);
         });

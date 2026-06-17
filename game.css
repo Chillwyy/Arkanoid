@@ -4,7 +4,7 @@
     background: #2F4F4F;
 }
 #gameFrame {
-    position: absolute;          /* снова absolute, как было */
+    position: absolute;
     left: 50%;
     top: 50%;
     transform: translate(-50%, -50%);
@@ -47,16 +47,44 @@
     transition: 0.2s;
 }
 
-/* стиль для имени игрока — остаётся без изменений */
+/* стиль для имени игрока с рамкой */
 #playerNameTag {
     position: absolute;
     top: 15px;
     left: 20px;
     color: #ffffff;
+    background: #4a5568;
     font-family: "Book Antiqua", serif;
-    font-size: 18px;
-    background: transparent;
+    font-size: 16px;
     padding: 5px 15px;
     border: 2px solid #ffffff;
     border-radius: 10px;
+    pointer-events: none;
+}
+
+/* кнопка выхода в меню */
+#exitButton {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    z-index: 100;
+
+    padding: 5px 15px;
+
+    font-size: 16px;
+    font-family: "Book Antiqua", serif;
+
+    color: white;
+    background: #4a5568;
+
+    border: 2px solid #ffffff;
+    border-radius: 10px;
+
+    cursor: pointer;
+
+    transition: 0.2s;
+}
+#exitButton:hover {
+    background: #5d6d85;
+    transform: scale(1.05);
 }
