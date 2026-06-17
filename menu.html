@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Меню Арканоид</title>
+    <link rel="stylesheet" href="menu.css">
+</head>
+<body>
+<div id="menu">
+    <h1>Арканоид</h1>
+    <div class="playerBlock">
+        <label for="playerSelect">Выберите игрока:</label>
+        <select id="playerSelect"></select>
+        <input type="text" id="playerName" placeholder="Новый игрок">
+    </div>
+    <div class="leaderboard">
+        <h2>Таблица рекордов</h2>
+        <ol id="recordsList"></ol>
+    </div>
+    <button id="playButton">Начать игру</button>
+</div>
+<script src="menu.js"></script>
+</body>
+</html>

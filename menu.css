@@ -1,0 +1,85 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #2F4F4F;
+    font-family: "Book Antiqua", serif;
+}
+
+#menu {
+    width: 600px;
+
+    margin: 50px auto;
+
+    padding: 30px;
+
+    background: #4a5568;
+
+    border-radius: 20px;
+
+    color: white;
+}
+
+h1 {
+    text-align: center;
+
+    margin-bottom: 30px;
+
+    font-size: 40px;
+}
+
+.playerBlock,
+.difficultyBlock,
+.leaderboard {
+    margin-bottom: 25px;
+}
+
+input[type="text"] {
+    width: 100%;
+
+    padding: 10px;
+
+    margin-top: 10px;
+
+    border: none;
+    border-radius: 10px;
+}
+
+.leaderboard {
+    background: #5d6d85;
+
+    padding: 15px;
+
+    border-radius: 10px;
+}
+
+.leaderboard ol {
+    margin-left: 25px;
+}
+
+#playButton {
+    width: 100%;
+
+    padding: 15px;
+
+    font-size: 20px;
+
+    background: #778899;
+
+    color: white;
+
+    border: none;
+
+    border-radius: 10px;
+
+    cursor: pointer;
+
+    transition: 0.2s;
+}
+
+#playButton:hover {
+    transform: scale(1.03);
+}

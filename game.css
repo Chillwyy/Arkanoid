@@ -1,0 +1,62 @@
+* {
+    margin: 0;
+    padding: 0;
+    background: #2F4F4F;
+}
+#gameFrame {
+    position: absolute;          /* снова absolute, как было */
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+
+    padding: 60px 35px;
+
+    background: #4a5568;
+
+    border-radius: 20px;
+
+    box-shadow: 0 0 20px rgba(0,0,0,0.5);
+}
+#arkanoid {
+    display: block;
+    background: #696969;
+
+    border: 3px solid #ffffff;
+    border-radius: 15px;
+}
+#startButton {
+    position: absolute;
+    left: 50%;
+    top: 60%;
+    transform: translate(-50%, -50%);
+    z-index: 100;
+
+    padding: 12px 30px;
+
+    font-size: 20px;
+    font-family: "Book Antiqua", serif;
+
+    color: white;
+    background: #4a5568;
+
+    border: none;
+    border-radius: 12px;
+
+    cursor: pointer;
+
+    transition: 0.2s;
+}
+
+/* стиль для имени игрока — остаётся без изменений */
+#playerNameTag {
+    position: absolute;
+    top: 15px;
+    left: 20px;
+    color: #ffffff;
+    font-family: "Book Antiqua", serif;
+    font-size: 18px;
+    background: transparent;
+    padding: 5px 15px;
+    border: 2px solid #ffffff;
+    border-radius: 10px;
+}
