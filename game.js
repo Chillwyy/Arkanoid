@@ -1,7 +1,7 @@
 const CANVAS_MODE = document.getElementById('arkanoid');
 const CTX = CANVAS_MODE.getContext('2d');
 
-CTX.fillStyle = '#778899';
+CTX.fillStyle = '#C3ABD4';
 CTX.font = '16px book antiqua';
 
 class Ball {
@@ -9,17 +9,15 @@ class Ball {
         this.radius = 10;
         this.x = CANVAS_MODE.width / 2;
         this.y = CANVAS_MODE.height - 30;
-        this.dx = 2;
-        this.dy = -2;
+        this.dx = 3;
+        this.dy = -3;
     }
-
     draw() {
         CTX.beginPath();
         CTX.arc(this.x, this.y, this.radius, 0, Math.PI * 2, true);
         CTX.fill();
         CTX.closePath();
     }
-
     reset() {
         this.x = CANVAS_MODE.width / 2;
         this.y = CANVAS_MODE.height - 30;
@@ -34,7 +32,6 @@ class Paddle {
         this.height = 15;
         this.x = (CANVAS_MODE.width - this.width) / 2;
     }
-
     draw() {
         CTX.beginPath();
         CTX.rect(
@@ -46,17 +43,18 @@ class Paddle {
         CTX.fill();
         CTX.closePath();
     }
-
     move(mouseX) {
         if (mouseX > 0 && mouseX < CANVAS_MODE.width) {
-            this.x = mouseX - this.width / 2;
+            this.x = mouseX - this.width / 2 ;
         }
     }
-
     reset() {
         this.x = (CANVAS_MODE.width - this.width) / 2;
     }
 }
+
+
+
 
 class Brick {
     constructor(x = 0, y = 0) {
@@ -66,10 +64,11 @@ class Brick {
     }
 }
 
+
 class Game {
     constructor() {
         this.BRIK_ROW_COUNT = 5;
-        this.BRIK_COLUMN_COUNT = 3;
+        this.BRIK_COLUMN_COUNT = 4;
 
         this.BRIK_WIDTH = 75;
         this.BRIK_HEIGHT = 20;
@@ -85,33 +84,32 @@ class Game {
         this.briks = [];
         this.startTime = null;
 
+
         for (let c = 0; c < this.BRIK_COLUMN_COUNT; c++) {
             this.briks[c] = [];
-
             for (let r = 0; r < this.BRIK_ROW_COUNT; r++) {
                 this.briks[c][r] = new Brick();
             }
         }
 
-        this.startButton = document.getElementById('startButton');
-        document.addEventListener(
-            'mousemove',
-            this.handleMouseMove.bind(this)
-        );
-        this.isStarted = false;
 
+        this.startButton = document.getElementById('startButton');
+        document.addEventListener('mousemove', this.handleMouseMove.bind(this));
+        this.isStarted = false;
         this.startButton.addEventListener('click', () => {
             this.isStarted = true;
             this.startTime = Date.now();
             this.startButton.style.display = 'none';
         });
 
-        // Устанавливаем имя игрока в отдельный элемент
+
+
+
         const playerNameTag = document.getElementById('playerNameTag');
         const playerName = localStorage.getItem('playerName') || '';
-        playerNameTag.textContent = playerName;
+        playerNameTag.textContent = 'Игрок: ' + playerName;
 
-        // Обработчик кнопки "В меню"
+
         const exitButton = document.getElementById('exitButton');
         exitButton.addEventListener('click', () => {
             window.location.href = 'menu.html';
@@ -123,9 +121,7 @@ class Game {
             for (let r = 0; r < this.BRIK_ROW_COUNT; r++) {
                 if (this.briks[c][r].status === 1) {
                     const BRIK_X =
-                        r * (this.BRIK_WIDTH + this.BRIK_PADDING) +
-                        this.BRIK_OFFSET;
-
+                        r * (this.BRIK_WIDTH + this.BRIK_PADDING) + this.BRIK_OFFSET;
                     const BRIK_Y =
                         c * (this.BRIK_HEIGHT + this.BRIK_PADDING) +
                         this.BRIK_OFFSET;
@@ -219,29 +215,30 @@ class Game {
         let players = JSON.parse(localStorage.getItem('players')) || [];
         const player = players.find(p => p.name === playerName);
 
-        if (player) {
-            // Если новый счёт >= лучшего
-            if (this.score >= player.bestScore) {
-                // Если счёт больше, обновляем счёт
-                if (this.score > player.bestScore) {
-                    player.bestScore = this.score;
-                }
-                // В любом случае обновляем время (если игра начата)
-                if (this.startTime) {
-                    player.bestTime = Math.floor((Date.now() - this.startTime) / 1000);
-                }
-                localStorage.setItem('players', JSON.stringify(players));
+        if (!player) return;
+
+        let isNewScore = false;
+        let isNewTime = false;
+
+        if (this.score > player.bestScore) {
+            player.bestScore = this.score;
+            isNewScore = true;
+        }
+        if (this.startTime) {
+            const newTime = Math.floor((Date.now() - this.startTime) / 1000);
+            if (isNewScore || (this.score === player.bestScore && newTime < player.bestTime)) {
+                player.bestTime = newTime;
+                isNewTime = true;
             }
+        }
+
+        if (isNewScore || isNewTime) {
+            localStorage.setItem('players', JSON.stringify(players));
         }
     }
 
     draw() {
-        CTX.clearRect(
-            0,
-            0,
-            CANVAS_MODE.width,
-            CANVAS_MODE.height
-        );
+        CTX.clearRect(0, 0, CANVAS_MODE.width, CANVAS_MODE.height);
 
         this.ball.draw();
         this.paddle.draw();
@@ -257,25 +254,23 @@ class Game {
 
         this.detectCollision();
 
-        if (
-            this.ball.x + this.ball.dx < this.ball.radius ||
-            this.ball.x + this.ball.dx >
-            CANVAS_MODE.width - this.ball.radius
-        ) {
+
+
+        if (this.ball.x + this.ball.dx < this.ball.radius ||
+            this.ball.x + this.ball.dx > CANVAS_MODE.width - this.ball.radius)
+        {
             this.ball.dx = -this.ball.dx;
         }
-
-        if (
-            this.ball.y + this.ball.dy <
-            this.ball.radius
-        ) {
+        if (this.ball.y + this.ball.dy < this.ball.radius) {
             this.ball.dy = -this.ball.dy;
         }
 
+
+
         if (
-            this.ball.y + this.ball.dy >
-            CANVAS_MODE.height - this.ball.radius
-        ) {
+            this.ball.y + this.ball.dy > CANVAS_MODE.height - this.ball.radius)
+        {
+
             if (
                 this.ball.x > this.paddle.x &&
                 this.ball.x < this.paddle.x + this.paddle.width
@@ -283,15 +278,12 @@ class Game {
                 const hitPos =
                     (this.ball.x - (this.paddle.x + this.paddle.width / 2))
                     / (this.paddle.width / 2);
-
-                const speed = 4;
-
                 this.ball.dx = hitPos * 3;
-                this.ball.dy = -Math.sqrt(speed * speed - this.ball.dx * this.ball.dx);
+                this.ball.dy = -4
+
 
             } else {
                 this.live--;
-
                 if (this.live === 0) {
                     this.saveRecord();
                     alert('Игра закончена');
